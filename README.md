@@ -44,10 +44,10 @@ complexidade de um framework. Se o site evoluísse para needing dinâmico
 
 ## Conteúdo
 
-8 projetos públicos, cada um com métricas vindas de `evidencia.json` de execução
+9 projetos públicos, cada um com métricas vindas de `evidencia.json` de execução
 real (nunca estimadas). Seções: Sobre, Especialidades, Stack, Projetos, Método,
-Contato. Campos marcados `[PREENCHER]` aguardam dados do proprietário
-(formação, e-mail profissional).
+Contato (LinkedIn, GitHub, e-mail). Formação e contato confirmados com o
+proprietário em 2026-12-14.
 
 ## Licença
 
