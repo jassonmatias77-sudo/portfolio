@@ -233,6 +233,7 @@
     "ev.d2": "Determinism: same data, same metrics — CI-runnable without secrets.",
     "ev.d3": "Observable SLOs: p95 per endpoint and error rate with the discarded-lines yard declared.",
     "ev.limit": "Known limitations: small curated datasets (5 RAG items, 3 tasks); the toolkit is an evaluation base, not a substitute for production-scale evaluation.",
+    "ev.guicap": "The report the toolkit generates (<code>python relatorio.py</code>): each tool's measures presented in a self-contained HTML, no JavaScript.",
 
     "ar.title": "RAG customer service pipeline — J.M. Pedrosa",
     "ar.meta": "Showcase: RAG customer service pipeline — local LLM measured with per-stage latency, real answer and its own evaluation bank.",
