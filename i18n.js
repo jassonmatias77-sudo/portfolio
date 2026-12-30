@@ -15,7 +15,6 @@
     "nav.metodo": "Method",
     "nav.contato": "Contact",
 
-    "hero.kicker": "Fortaleza, Ceará · Remote or hybrid · Available for immediate start",
     "hero.h1": "<span class=\"grad\">Artificial Intelligence</span> Engineer",
     "hero.sub": "I build LLM systems that I can <strong>prove</strong> work: RAG with verifiable citation, agents with human approval, quantitative evaluation and pipelines with measured evidence. Every project below has executed automated tests and declared limitations.",
     "hero.cta1": "See projects",
@@ -29,7 +28,7 @@
     "sobre.h2": "About",
     "sobre.p1": "Starting my career in AI Engineering with a verifiable method: I write tests that try to break the system, not tests that confirm it works. I declare what doesn't work — every project has a known-limitations section.",
     "sobre.p2": "My technical path covers the full cycle of AI solutions: RAG architecture (chunking, hybrid search, reranking, groundedness), agent orchestration with function calling and human approval, quantitative LLM evaluation, data pipelines with rejection traceability, and operations (Docker, FastAPI, PostgreSQL, Prometheus, CI).",
-    "sobre.p3": "Education: Artificial Intelligence — UNIFOR (in progress). Open to opportunities as AI Engineer, MLOps and LLM solutions Developer — internship, junior or career change.",
+    "sobre.p3": "Education: Artificial Intelligence — UNIFOR (in progress). Open to opportunities as AI Engineer, MLOps and LLM solutions Developer — AI agent automation projects, local AI with privacy (LGPD), automated customer service, LLM evaluation, data pipelines, and voice and vision solutions.",
 
     "esp.h2": "AI Expertise",
     "esp.c1p": "Semantic retrieval with vector database, mandatory source citation and hallucination (groundedness) measurement against a labeled set.",
@@ -123,7 +122,7 @@
 
     "cont.h2": "Professional contact",
     "cont.intro": "Get in touch with me to start your artificial intelligence projects. Talk to me on WhatsApp <a href=\"https://wa.me/5585988170077\" target=\"_blank\" rel=\"noopener\">+558598817-0077</a>.",
-    "cont.avail": "Available for: AI Engineer · MLOps · LLM solutions Developer — internship, junior or career change.",
+    "cont.avail": "Available for: AI Engineer · MLOps · LLM solutions Developer — AI agent automation projects, local AI with privacy (LGPD), automated customer service, LLM evaluation, data pipelines, and voice and vision solutions.",
 
     "footer.text": "J.M. Pedrosa · Fortaleza, Ceará · Static content, no trackers and no cookies."
   };
