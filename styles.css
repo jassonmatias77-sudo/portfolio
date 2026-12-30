@@ -108,8 +108,11 @@ body {
 .section h2 { font-size: 1.9rem; margin-bottom: 12px; }
 .section-sub { color: var(--muted); margin-bottom: 32px; max-width: 720px; }
 
-.prose { max-width: 760px; color: var(--muted); }
+.prose { color: var(--muted); }
 .prose p { margin-bottom: 16px; }
+@media (min-width: 1024px) {
+  .prose { column-count: 2; column-gap: 56px; }
+}
 .prose strong { color: var(--text); }
 .prose em { color: var(--cyan); font-style: normal; }
 
