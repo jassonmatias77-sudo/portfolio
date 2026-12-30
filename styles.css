@@ -73,6 +73,10 @@ body {
   border: 1px solid var(--border); color: var(--text);
 }
 .btn-ghost:hover { border-color: var(--cyan); }
+.lang-btn {
+  cursor: pointer; background: transparent; font-family: inherit;
+  color: var(--text); padding: 10px 16px;
+}
 
 /* ===== HERO ===== */
 .hero { padding: 96px 0 64px; }
@@ -181,6 +185,10 @@ body {
   background: linear-gradient(135deg, rgba(34, 211, 238, 0.08), rgba(139, 92, 246, 0.08));
   border: 1px solid var(--border); color: var(--text);
 }
+.contact-intro {
+  max-width: 760px; margin-bottom: 24px; font-size: 1.05rem; color: var(--text);
+}
+.contact-intro a { color: var(--cyan); font-weight: 600; }
 .footer {
   border-top: 1px solid var(--border); padding: 28px 0;
   color: var(--muted); font-size: 0.85rem;
