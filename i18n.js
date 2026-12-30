@@ -291,6 +291,13 @@
     "ai.d2": "Serious infrastructure: pgvector + HNSW index created and verified by the Postgres catalog itself.",
     "ai.d3": "Real integration tests: 49 tests run against the database, not against mocks.",
     "ai.limit": "Known limitations: work queue in memory in the demo (swappable interface); local 7B LLM with seconds of latency; threshold 0.63 calibrated on the demo dataset.",
+    "ai.guicap": "Streamlit demo live: documentation indexing, question answered with sources and measured confidence — and the second question escalated to human.",
+
+    "ml.apicap": "The same API in the interface: /health, /modelo and POST /predict executed through Swagger with the registry's v3 model — real 200 responses.",
+    "orch.apicap": "The orchestrator through its API: POST /run with the topic \"rag\" returns the full report — DAG, retries and gate in a single call.",
+    "ah.apicap": "Security edge at the API: unsigned webhook rejected with 401 (fail-closed), plus events and rules served by the running API.",
+    "ar.apicap": "The pipeline as a service: Swagger executes /health and POST /perguntar — the local LLM answers through the API with measured metrics.",
+    "da.apicap": "Local stack (moto/SQS stub) with the real API: /health 200 and demo contract upload through Swagger — 202 QUEUED with the document id.",
 
     "cl.title": "Brazil climate pipeline — J.M. Pedrosa",
     "cl.meta": "Showcase: public climate data pipeline for Brazil — 284,910 rows with measured hygiene and an interactive panel.",
