@@ -21,18 +21,19 @@
         <span></span><span></span><span></span>
       </button>
       <ul class="nav-links" id="navLinks">
-        <li><a href="#sobre">Sobre</a></li>
-        <li><a href="#especialidades">Especialidades</a></li>
+        <li><a href="#sobre" data-i18n="nav.sobre">Sobre</a></li>
+        <li><a href="#especialidades" data-i18n="nav.esp">Especialidades</a></li>
         <li><a href="#stack">Stack</a></li>
-        <li><a href="#projetos">Projetos</a></li>
-        <li><a href="projetos/index.html">Projetos semanais</a></li>
-        <li><a href="#metodo">Método</a></li>
-        <li><a href="#contato">Contato</a></li>
+        <li><a href="#projetos" data-i18n="nav.proj">Projetos</a></li>
+        <li><a href="projetos/index.html" data-i18n="nav.semanais">Projetos semanais</a></li>
+        <li><a href="#metodo" data-i18n="nav.metodo">Método</a></li>
+        <li><a href="#contato" data-i18n="nav.contato">Contato</a></li>
       </ul>
       <div class="nav-cta">
         <a class="btn btn-ghost" href="https://github.com/jassonmatias77-sudo" rel="noopener" target="_blank">GitHub</a>
         <a class="btn btn-primary" href="https://www.linkedin.com/in/j-m-pedrosa" rel="noopener" target="_blank">LinkedIn</a>
       </div>
+      <button class="btn btn-ghost lang-btn" id="langToggle" type="button" aria-label="Switch to English">EN</button>
     </nav>
   </header>
 
@@ -40,23 +41,23 @@
     <!-- HERO -->
     <section class="hero">
       <div class="container">
-        <p class="hero-kicker">Fortaleza, Ceará · Remoto ou híbrido · Disponível para início imediato</p>
-        <h1>Engenheiro de <span class="grad">Inteligência Artificial</span></h1>
-        <p class="hero-sub">
+        <p class="hero-kicker" data-i18n="hero.kicker">Fortaleza, Ceará · Remoto ou híbrido · Disponível para início imediato</p>
+        <h1 data-i18n="hero.h1">Engenheiro de <span class="grad">Inteligência Artificial</span></h1>
+        <p class="hero-sub" data-i18n="hero.sub">
           Construo sistemas com LLM que eu consigo <strong>provar</strong> que funcionam:
           RAG com citação verificável, agentes com aprovação humana, avaliação quantitativa
           e pipelines com evidência medida. Cada projeto abaixo tem testes automatizados
           executados e limitações declaradas.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#projetos">Ver projetos</a>
-          <a class="btn btn-ghost" href="#metodo">Como eu trabalho</a>
+          <a class="btn btn-primary" href="#projetos" data-i18n="hero.cta1">Ver projetos</a>
+          <a class="btn btn-ghost" href="#metodo" data-i18n="hero.cta2">Como eu trabalho</a>
         </div>
         <dl class="hero-stats">
-          <div><dt>9</dt><dd>repositórios públicos</dd></div>
-          <div><dt>200+</dt><dd>testes automatizados</dd></div>
-          <div><dt>284.910</dt><dd>linhas de dados processadas com higiene medida</dd></div>
-          <div><dt>100%</dt><dd>das métricas vêm de execuções reais</dd></div>
+          <div><dt>9</dt><dd data-i18n="hero.s1">repositórios públicos</dd></div>
+          <div><dt>200+</dt><dd data-i18n="hero.s2">testes automatizados</dd></div>
+          <div><dt data-i18n="hero.s3n">284.910</dt><dd data-i18n="hero.s3">linhas de dados processadas com higiene medida</dd></div>
+          <div><dt>100%</dt><dd data-i18n="hero.s4">das métricas vêm de execuções reais</dd></div>
         </dl>
       </div>
     </section>
@@ -64,21 +65,21 @@
     <!-- SOBRE -->
     <section class="section" id="sobre">
       <div class="container">
-        <h2>Sobre</h2>
+        <h2 data-i18n="sobre.h2">Sobre</h2>
         <div class="prose">
-          <p>
+          <p data-i18n="sobre.p1">
             Iniciando carreira em Engenharia de IA com método verificável: escrevo testes que
             tentam estragar o sistema, não testes que confirmam que ele funciona. Declaro o que
             não funciona — todo projeto tem uma seção de limitações conhecidas.
           </p>
-          <p>
+          <p data-i18n="sobre.p2">
             Meu percurso técnico cobre o ciclo completo de soluções com IA: arquitetura RAG
             (chunking, busca híbrida, reranking, groundedness), orquestração de agentes com
             function calling e aprovação humana, avaliação quantitativa de LLMs, pipelines de
             dados com rastreabilidade de rejeições, e operação (Docker, FastAPI, PostgreSQL,
             Prometheus, CI).
           </p>
-          <p>
+          <p data-i18n="sobre.p3">
             Formação: Inteligência Artificial — UNIFOR (em curso).
             Aberto a oportunidades de Engenheiro de IA, AI Engineer, MLOps e Desenvolvedor
             de soluções com LLMs — estágio, júnior ou transição de carreira.
@@ -90,37 +91,37 @@
     <!-- ESPECIALIDADES -->
     <section class="section section-alt" id="especialidades">
       <div class="container">
-        <h2>Especialidades em IA</h2>
+        <h2 data-i18n="esp.h2">Especialidades em IA</h2>
         <div class="grid grid-3">
           <article class="card">
             <h3>RAG &amp; Groundedness</h3>
-            <p>Recuperação semântica com banco vetorial, citação obrigatória da fonte e medição de alucinação (groundedness) contra conjunto rotulado.</p>
-            <p class="card-proof">precisão 1.0 / recall 1.0 no avaliador de RAG</p>
+            <p data-i18n="esp.c1p">Recuperação semântica com banco vetorial, citação obrigatória da fonte e medição de alucinação (groundedness) contra conjunto rotulado.</p>
+            <p class="card-proof" data-i18n="esp.c1f">precisão 1.0 / recall 1.0 no avaliador de RAG</p>
           </article>
           <article class="card">
-            <h3>Agentes &amp; Orquestração</h3>
-            <p>Agentes especializados em grafo de dependências, function calling, memória contextual, retries com feedback e aprovação humana para ações sensíveis.</p>
-            <p class="card-proof">trilha de auditoria JSONL de cada decisão</p>
+            <h3 data-i18n="esp.c2h">Agentes &amp; Orquestração</h3>
+            <p data-i18n="esp.c2p">Agentes especializados em grafo de dependências, function calling, memória contextual, retries com feedback e aprovação humana para ações sensíveis.</p>
+            <p class="card-proof" data-i18n="esp.c2f">trilha de auditoria JSONL de cada decisão</p>
           </article>
           <article class="card">
-            <h3>Avaliação de LLMs</h3>
-            <p>Groundedness, julgamento de trajetória de tool calls, guardrails de saída e logs como indicadores — avaliação determinística e reprodutível.</p>
-            <p class="card-proof">mesma entrada, mesma saída — CI possível</p>
+            <h3 data-i18n="esp.c3h">Avaliação de LLMs</h3>
+            <p data-i18n="esp.c3p">Groundedness, julgamento de trajetória de tool calls, guardrails de saída e logs como indicadores — avaliação determinística e reprodutível.</p>
+            <p class="card-proof" data-i18n="esp.c3f">mesma entrada, mesma saída — CI possível</p>
           </article>
           <article class="card">
-            <h3>Pipelines de Dados</h3>
-            <p>ETL com regras de limpeza medidas, rejeições rastreadas por motivo, dedupe e agregações auditáveis sobre dados públicos imperfeitos.</p>
-            <p class="card-proof">284.910 registros, 0 rejeições sem explicação</p>
+            <h3 data-i18n="esp.c4h">Pipelines de Dados</h3>
+            <p data-i18n="esp.c4p">ETL com regras de limpeza medidas, rejeições rastreadas por motivo, dedupe e agregações auditáveis sobre dados públicos imperfeitos.</p>
+            <p class="card-proof" data-i18n="esp.c4f">284.910 registros, 0 rejeições sem explicação</p>
           </article>
           <article class="card">
-            <h3>ML Clássico &amp; MLOps</h3>
-            <p>Comparação de modelos com validação cruzada, seleção por critério declarado, registro versionado com hash e monitoramento de drift.</p>
-            <p class="card-proof">modelo corrompido nunca é servido</p>
+            <h3 data-i18n="esp.c5h">ML Clássico &amp; MLOps</h3>
+            <p data-i18n="esp.c5p">Comparação de modelos com validação cruzada, seleção por critério declarado, registro versionado com hash e monitoramento de drift.</p>
+            <p class="card-proof" data-i18n="esp.c5f">modelo corrompido nunca é servido</p>
           </article>
           <article class="card">
-            <h3>Segurança de IA</h3>
-            <p>Detecção de prompt injection, redação de PII antes do LLM (LGPD), gestão de credenciais por variáveis de ambiente e auditoria de segredos.</p>
-            <p class="card-proof">zero segredos em 9 repositórios públicos</p>
+            <h3 data-i18n="esp.c6h">Segurança de IA</h3>
+            <p data-i18n="esp.c6p">Detecção de prompt injection, redação de PII antes do LLM (LGPD), gestão de credenciais por variáveis de ambiente e auditoria de segredos.</p>
+            <p class="card-proof" data-i18n="esp.c6f">zero segredos em 9 repositórios públicos</p>
           </article>
         </div>
       </div>
@@ -129,8 +130,8 @@
     <!-- STACK -->
     <section class="section" id="stack">
       <div class="container">
-        <h2>Stack tecnológico</h2>
-        <p class="section-sub">Selecionado a partir de pesquisa nas vagas de AI Engineer / MLOps (dez/2026).</p>
+        <h2 data-i18n="stack.h2">Stack tecnológico</h2>
+        <p class="section-sub" data-i18n="stack.sub">Selecionado a partir de pesquisa nas vagas de AI Engineer / MLOps (dez/2026).</p>
         <div class="chips" role="list">
           <span class="chip chip-core">Python</span>
           <span class="chip chip-core">FastAPI</span>
@@ -153,8 +154,8 @@
           <span class="chip">Streamlit</span>
           <span class="chip">n8n</span>
           <span class="chip">AWS (Textract, SQS, Lambda)</span>
-          <span class="chip">MLflow (noções)</span>
-          <span class="chip">Kubernetes (noções)</span>
+          <span class="chip" data-i18n="chip.mlflow">MLflow (noções)</span>
+          <span class="chip" data-i18n="chip.k8s">Kubernetes (noções)</span>
         </div>
       </div>
     </section>
@@ -162,20 +163,20 @@
     <!-- PROJETOS -->
     <section class="section section-alt" id="projetos">
       <div class="container">
-        <h2>Projetos</h2>
-        <p class="section-sub">Cada card liga para o código público. Métricas vêm de execuções reais registradas em <code>evidencia.json</code>.</p>
+        <h2 data-i18n="proj.h2">Projetos</h2>
+        <p class="section-sub" data-i18n="proj.sub">Cada card liga para o código público. Métricas vêm de execuções reais registradas em <code>evidencia.json</code>.</p>
         <div class="grid grid-2">
 
           <article class="card card-project">
             <header>
-              <h3>Auditoria Documental Autônoma</h3>
-              <span class="tag">RAG + Agente</span>
+              <h3 data-i18n="proj.p1h">Auditoria Documental Autônoma</h3>
+              <span class="tag" data-i18n="proj.p1t">RAG + Agente</span>
             </header>
-            <p>Agente que audita contratos contra políticas de compliance: extração de PDF (Textract/pdfplumber), indexação em Qdrant, revisão adversarial e guardrail anti-alucinação — todo achado cita o trecho exato do documento.</p>
+            <p data-i18n="proj.p1d">Agente que audita contratos contra políticas de compliance: extração de PDF (Textract/pdfplumber), indexação em Qdrant, revisão adversarial e guardrail anti-alucinação — todo achado cita o trecho exato do documento.</p>
             <ul class="metrics">
-              <li><strong>8 cláusulas → 7 achados</strong> (3 críticos)</li>
-              <li>citações verbatim <strong>7/7</strong></li>
-              <li>FastAPI, multi-tenancy, webhook assinado HMAC</li>
+              <li data-i18n="proj.p1m1"><strong>8 cláusulas → 7 achados</strong> (3 críticos)</li>
+              <li data-i18n="proj.p1m2">citações verbatim <strong>7/7</strong></li>
+              <li data-i18n="proj.p1m3">FastAPI, multi-tenancy, webhook assinado HMAC</li>
             </ul>
             <div class="card-tags"><span>Python</span><span>FastAPI</span><span>Qdrant</span><span>AWS</span><span>Pydantic</span></div>
             <a class="card-link" href="https://github.com/jassonmatias77-sudo/autonomous-doc-audit" rel="noopener" target="_blank">github.com/jassonmatias77-sudo/autonomous-doc-audit</a>
@@ -183,14 +184,14 @@
 
           <article class="card card-project">
             <header>
-              <h3>Orquestrador Multiagente</h3>
-              <span class="tag">Agentes</span>
+              <h3 data-i18n="proj.p2h">Orquestrador Multiagente</h3>
+              <span class="tag" data-i18n="proj.p2t">Agentes</span>
             </header>
-            <p>Orquestrador determinístico: planeja DAG pesquisa → escrita → revisão, reprovações disparam retry com feedback, e ações sensíveis passam por gate de aprovação humana com trilha de auditoria.</p>
+            <p data-i18n="proj.p2d">Orquestrador determinístico: planeja DAG pesquisa → escrita → revisão, reprovações disparam retry com feedback, e ações sensíveis passam por gate de aprovação humana com trilha de auditoria.</p>
             <ul class="metrics">
-              <li>demo medida: <strong>3/3 tarefas, score 1.0, 8 ms</strong></li>
-              <li><strong>22 testes</strong> · núcleo 100% stdlib</li>
-              <li>Ollama opcional · FastAPI opcional</li>
+              <li data-i18n="proj.p2m1">demo medida: <strong>3/3 tarefas, score 1.0, 8 ms</strong></li>
+              <li data-i18n="proj.p2m2"><strong>22 testes</strong> · núcleo 100% stdlib</li>
+              <li data-i18n="proj.p2m3">Ollama opcional · FastAPI opcional</li>
             </ul>
             <div class="card-tags"><span>Python</span><span>DAG</span><span>Ollama</span><span>Approval Gate</span></div>
             <a class="card-link" href="https://github.com/jassonmatias77-sudo/multiagent-orchestrator" rel="noopener" target="_blank">github.com/jassonmatias77-sudo/multiagent-orchestrator</a>
@@ -198,14 +199,14 @@
 
           <article class="card card-project">
             <header>
-              <h3>Pipeline de Machine Learning</h3>
+              <h3 data-i18n="proj.p3h">Pipeline de Machine Learning</h3>
               <span class="tag">MLOps</span>
             </header>
-            <p>Ciclo completo: split estratificado determinístico, EDA, comparação de 4 modelos por validação cruzada, registro versionado com hash SHA-256, API de inferência que recusa artefato corrompido e monitor de drift.</p>
+            <p data-i18n="proj.p3d">Ciclo completo: split estratificado determinístico, EDA, comparação de 4 modelos por validação cruzada, registro versionado com hash SHA-256, API de inferência que recusa artefato corrompido e monitor de drift.</p>
             <ul class="metrics">
-              <li>SVM selecionada: CV <strong>0.987</strong> / teste <strong>0.992</strong></li>
-              <li>drift treino→teste: não detectado (max z 0.19)</li>
-              <li><strong>22 testes</strong> + smoke test da API</li>
+              <li data-i18n="proj.p3m1">SVM selecionada: CV <strong>0.987</strong> / teste <strong>0.992</strong></li>
+              <li data-i18n="proj.p3m2">drift treino→teste: não detectado (max z 0.19)</li>
+              <li data-i18n="proj.p3m3"><strong>22 testes</strong> + smoke test da API</li>
             </ul>
             <div class="card-tags"><span>scikit-learn</span><span>pandas</span><span>FastAPI</span><span>joblib</span></div>
             <a class="card-link" href="https://github.com/jassonmatias77-sudo/ml-pipeline" rel="noopener" target="_blank">github.com/jassonmatias77-sudo/ml-pipeline</a>
@@ -213,14 +214,14 @@
 
           <article class="card card-project">
             <header>
-              <h3>Toolkit de Avaliação de LLMs</h3>
+              <h3 data-i18n="proj.p4h">Toolkit de Avaliação de LLMs</h3>
               <span class="tag">Evals</span>
             </header>
-            <p>Três ferramentas determinísticas (stdlib): avaliador de groundedness de RAG, julgamento de trajetória de tool calls de agentes e parse de logs em indicadores de incidente.</p>
+            <p data-i18n="proj.p4d">Três ferramentas determinísticas (stdlib): avaliador de groundedness de RAG, julgamento de trajetória de tool calls de agentes e parse de logs em indicadores de incidente.</p>
             <ul class="metrics">
-              <li>RAG: precisão <strong>1.0</strong> / recall <strong>1.0</strong> em conjunto rotulado</li>
-              <li>agentes: acerto de ferramenta por passo medido</li>
-              <li>logs: 1000 linhas parseadas, malformadas contadas</li>
+              <li data-i18n="proj.p4m1">RAG: precisão <strong>1.0</strong> / recall <strong>1.0</strong> em conjunto rotulado</li>
+              <li data-i18n="proj.p4m2">agentes: acerto de ferramenta por passo medido</li>
+              <li data-i18n="proj.p4m3">logs: 1000 linhas parseadas, malformadas contadas</li>
             </ul>
             <div class="card-tags"><span>Python</span><span>stdlib</span><span>groundedness</span><span>hallucination</span></div>
             <a class="card-link" href="https://github.com/jassonmatias77-sudo/llm-evals-toolkit" rel="noopener" target="_blank">github.com/jassonmatias77-sudo/llm-evals-toolkit</a>
@@ -228,14 +229,14 @@
 
           <article class="card card-project">
             <header>
-              <h3>Plataforma de Atendimento com LangGraph</h3>
-              <span class="tag">GenAI em produção</span>
+              <h3 data-i18n="proj.p5h">Plataforma de Atendimento com LangGraph</h3>
+              <span class="tag" data-i18n="proj.p5t">GenAI em produção</span>
             </header>
-            <p>Atendimento com agente de estado explícito: busca vectorial no PostgreSQL (pgvector, índice HNSW), autenticação JWT com bcrypt, fila assíncrona e métricas Prometheus.</p>
+            <p data-i18n="proj.p5d">Atendimento com agente de estado explícito: busca vectorial no PostgreSQL (pgvector, índice HNSW), autenticação JWT com bcrypt, fila assíncrona e métricas Prometheus.</p>
             <ul class="metrics">
-              <li><strong>49 testes</strong> automatizados</li>
-              <li>busca vectorial no próprio banco (HNSW)</li>
-              <li>telemetria por etapa</li>
+              <li data-i18n="proj.p5m1"><strong>49 testes</strong> automatizados</li>
+              <li data-i18n="proj.p5m2">busca vectorial no próprio banco (HNSW)</li>
+              <li data-i18n="proj.p5m3">telemetria por etapa</li>
             </ul>
             <div class="card-tags"><span>FastAPI</span><span>pgvector</span><span>LangGraph</span><span>Prometheus</span></div>
             <a class="card-link" href="https://github.com/jassonmatias77-sudo/atende-ia" rel="noopener" target="_blank">github.com/jassonmatias77-sudo/atende-ia</a>
@@ -243,14 +244,14 @@
 
           <article class="card card-project">
             <header>
-              <h3>Pipeline de Atendimento com RAG</h3>
+              <h3 data-i18n="proj.p6h">Pipeline de Atendimento com RAG</h3>
               <span class="tag">RAG</span>
             </header>
-            <p>Responde com base na documentação da empresa e escala para humano quando a confiança é insuficiente — embeddings de 768 dimensões, busca por cosseno, telemetria por etapa.</p>
+            <p data-i18n="proj.p6d">Responde com base na documentação da empresa e escala para humano quando a confiança é insuficiente — embeddings de 768 dimensões, busca por cosseno, telemetria por etapa.</p>
             <ul class="metrics">
-              <li><strong>30 testes</strong> automatizados</li>
-              <li>escalonamento por confiança</li>
-              <li>LLM local (Ollama) — custo zero</li>
+              <li data-i18n="proj.p6m1"><strong>30 testes</strong> automatizados</li>
+              <li data-i18n="proj.p6m2">escalonamento por confiança</li>
+              <li data-i18n="proj.p6m3">LLM local (Ollama) — custo zero</li>
             </ul>
             <div class="card-tags"><span>Python</span><span>FastAPI</span><span>Ollama</span><span>embeddings</span></div>
             <a class="card-link" href="https://github.com/jassonmatias77-sudo/portfolio-ai-atendimento" rel="noopener" target="_blank">github.com/jassonmatias77-sudo/portfolio-ai-atendimento</a>
@@ -258,14 +259,14 @@
 
           <article class="card card-project">
             <header>
-              <h3>API de Finanças Pessoais</h3>
+              <h3 data-i18n="proj.p7h">API de Finanças Pessoais</h3>
               <span class="tag">Backend</span>
             </header>
-            <p>Sistema financeiro com motor de regras: transferências afetam duas contas, relatório mensal precisa fechar com os saldos, e a API rejeita o que viola as regras.</p>
+            <p data-i18n="proj.p7d">Sistema financeiro com motor de regras: transferências afetam duas contas, relatório mensal precisa fechar com os saldos, e a API rejeita o que viola as regras.</p>
             <ul class="metrics">
-              <li><strong>69 testes</strong> (regras + API)</li>
-              <li>JWT com expiração, bcrypt, segredo nunca vaza</li>
-              <li>credenciais só por variáveis de ambiente</li>
+              <li data-i18n="proj.p7m1"><strong>69 testes</strong> (regras + API)</li>
+              <li data-i18n="proj.p7m2">JWT com expiração, bcrypt, segredo nunca vaza</li>
+              <li data-i18n="proj.p7m3">credenciais só por variáveis de ambiente</li>
             </ul>
             <div class="card-tags"><span>FastAPI</span><span>PostgreSQL</span><span>JWT</span><span>bcrypt</span></div>
             <a class="card-link" href="https://github.com/jassonmatias77-sudo/financas-api" rel="noopener" target="_blank">github.com/jassonmatias77-sudo/financas-api</a>
@@ -273,14 +274,14 @@
 
           <article class="card card-project">
             <header>
-              <h3>Pipeline de Dados Climáticos</h3>
-              <span class="tag">Dados</span>
+              <h3 data-i18n="proj.p8h">Pipeline de Dados Climáticos</h3>
+              <span class="tag" data-i18n="proj.p8t">Dados</span>
             </header>
-            <p>ETL sobre 25 anos de dados abertos do Open-Meteo para 30 capitais: coleta com rate-limit e cache, limpeza com regras de faixa, dedupe por chave e rejeições rastreadas por motivo.</p>
+            <p data-i18n="proj.p8d">ETL sobre 25 anos de dados abertos do Open-Meteo para 30 capitais: coleta com rate-limit e cache, limpeza com regras de faixa, dedupe por chave e rejeições rastreadas por motivo.</p>
             <ul class="metrics">
-              <li><strong>284.910 registros</strong> processados</li>
-              <li>indicadores por região e década medidos</li>
-              <li><strong>16 testes</strong></li>
+              <li data-i18n="proj.p8m1"><strong>284.910 registros</strong> processados</li>
+              <li data-i18n="proj.p8m2">indicadores por região e década medidos</li>
+              <li data-i18n="proj.p8m3"><strong>16 testes</strong></li>
             </ul>
             <div class="card-tags"><span>Python</span><span>pandas</span><span>ETL</span><span>Open-Meteo</span></div>
             <a class="card-link" href="https://github.com/jassonmatias77-sudo/pipeline-clima" rel="noopener" target="_blank">github.com/jassonmatias77-sudo/pipeline-clima</a>
@@ -288,14 +289,14 @@
 
           <article class="card card-project">
             <header>
-              <h3>Plataforma de Automação Inteligente</h3>
-              <span class="tag">Automação</span>
+              <h3 data-i18n="proj.p9h">Plataforma de Automação Inteligente</h3>
+              <span class="tag" data-i18n="proj.p9t">Automação</span>
             </header>
-            <p>Webhooks assinados HMAC-SHA256 com janela anti-replay e design fail-closed, motor de regras determinístico, persistência SQLite e auditoria JSONL. Enriquecimento opcional via Ollama.</p>
+            <p data-i18n="proj.p9d">Webhooks assinados HMAC-SHA256 com janela anti-replay e design fail-closed, motor de regras determinístico, persistência SQLite e auditoria JSONL. Enriquecimento opcional via Ollama.</p>
             <ul class="metrics">
-              <li>demo medida: 5 webhooks, 4 processados, <strong>1 rejeitado por segurança</strong></li>
-              <li><strong>20 testes</strong> (segurança, regras, banco, API)</li>
-              <li>API FastAPI opcional · núcleo stdlib</li>
+              <li data-i18n="proj.p9m1">demo medida: 5 webhooks, 4 processados, <strong>1 rejeitado por segurança</strong></li>
+              <li data-i18n="proj.p9m2"><strong>20 testes</strong> (segurança, regras, banco, API)</li>
+              <li data-i18n="proj.p9m3">API FastAPI opcional · núcleo stdlib</li>
             </ul>
             <div class="card-tags"><span>Python</span><span>FastAPI</span><span>HMAC</span><span>SQLite</span><span>Webhooks</span></div>
             <a class="card-link" href="https://github.com/jassonmatias77-sudo/automation-hub" rel="noopener" target="_blank">github.com/jassonmatias77-sudo/automation-hub</a>
@@ -321,17 +322,17 @@
 <!-- JASPEM_SEMANAIS_FIM -->
     <section class="section" id="metodo">
       <div class="container">
-        <h2>Método: meço antes de decidir</h2>
+        <h2 data-i18n="met.h2">Método: meço antes de decidir</h2>
         <div class="prose method">
-          <p>
+          <p data-i18n="met.p">
             Todo projeto deste portfólio segue o mesmo ciclo — e a prova está no código:
           </p>
           <ol class="method-steps">
-            <li><strong>Construir</strong> com arquitetura documentada e código organizado.</li>
-            <li><strong>Medir</strong> — o build gera um <code>evidencia.json</code> com números reais da execução.</li>
-            <li><strong>Testar</strong> — testes que atacam os pontos fracos (artefato corrompido, dimensão errada, reprovação persistente).</li>
-            <li><strong>Publicar</strong> — README com demonstração, limitações conhecidas e licença.</li>
-            <li><strong>Iterar</strong> — falhas viram casos de teste na rodada seguinte.</li>
+            <li data-i18n="met.s1"><strong>Construir</strong> com arquitetura documentada e código organizado.</li>
+            <li data-i18n="met.s2"><strong>Medir</strong> — o build gera um <code>evidencia.json</code> com números reais da execução.</li>
+            <li data-i18n="met.s3"><strong>Testar</strong> — testes que atacam os pontos fracos (artefato corrompido, dimensão errada, reprovação persistente).</li>
+            <li data-i18n="met.s4"><strong>Publicar</strong> — README com demonstração, limitações conhecidas e licença.</li>
+            <li data-i18n="met.s5"><strong>Iterar</strong> — falhas viram casos de teste na rodada seguinte.</li>
           </ol>
           <svg class="diagram" viewBox="0 0 720 120" role="img" aria-label="Diagrama do método: construir, medir, testar, publicar, iterar">
             <defs>
@@ -341,15 +342,15 @@
             </defs>
             <g font-family="system-ui" font-size="14" fill="#e2e8f0" text-anchor="middle">
               <rect x="10" y="35" width="110" height="50" rx="10" fill="#111827" stroke="#22d3ee"/>
-              <text x="65" y="65">Construir</text>
+              <text x="65" y="65" data-i18n="met.d1">Construir</text>
               <rect x="155" y="35" width="110" height="50" rx="10" fill="#111827" stroke="#22d3ee"/>
-              <text x="210" y="65">Medir</text>
+              <text x="210" y="65" data-i18n="met.d2">Medir</text>
               <rect x="300" y="35" width="110" height="50" rx="10" fill="#111827" stroke="#22d3ee"/>
-              <text x="355" y="65">Testar</text>
+              <text x="355" y="65" data-i18n="met.d3">Testar</text>
               <rect x="445" y="35" width="110" height="50" rx="10" fill="#111827" stroke="#22d3ee"/>
-              <text x="500" y="65">Publicar</text>
+              <text x="500" y="65" data-i18n="met.d4">Publicar</text>
               <rect x="590" y="35" width="110" height="50" rx="10" fill="#111827" stroke="#8b5cf6"/>
-              <text x="645" y="65">Iterar</text>
+              <text x="645" y="65" data-i18n="met.d5">Iterar</text>
               <line x1="120" y1="60" x2="150" y2="60" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrow)"/>
               <line x1="265" y1="60" x2="295" y2="60" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrow)"/>
               <line x1="410" y1="60" x2="440" y2="60" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrow)"/>
@@ -364,7 +365,8 @@
     <!-- CONTATO -->
     <section class="section section-alt" id="contato">
       <div class="container">
-        <h2>Contato profissional</h2>
+        <h2 data-i18n="cont.h2">Contato profissional</h2>
+        <p class="contact-intro" data-i18n="cont.intro">Entre em contato comigo para darmos start em seus projetos de inteligência artificial. Fale comigo via WhatsApp <a href="https://wa.me/5585988170077" target="_blank" rel="noopener">+558598817-0077</a>.</p>
         <div class="grid grid-3">
           <article class="card">
             <h3>LinkedIn</h3>
@@ -379,17 +381,18 @@
             <p><a href="mailto:jassonmatias@hotmail.com">jassonmatias@hotmail.com</a></p>
           </article>
         </div>
-        <p class="availability">Disponível para: Engenheiro de IA · AI Engineer · MLOps · Desenvolvedor de soluções com LLMs — estágio, júnior ou transição de carreira.</p>
+        <p class="availability" data-i18n="cont.avail">Disponível para: Engenheiro de IA · AI Engineer · MLOps · Desenvolvedor de soluções com LLMs — estágio, júnior ou transição de carreira.</p>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="container">
-      <p>© <span id="year">2026</span> J.M. Pedrosa · Fortaleza, Ceará · Conteúdo estático, sem rastreadores e sem cookies.</p>
+      <p>© <span id="year">2026</span> <span data-i18n="footer.text">J.M. Pedrosa · Fortaleza, Ceará · Conteúdo estático, sem rastreadores e sem cookies.</span></p>
     </div>
   </footer>
 
   <script src="script.js"></script>
+  <script src="i18n.js"></script>
 </body>
 </html>
