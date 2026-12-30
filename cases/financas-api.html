@@ -84,21 +84,36 @@
       <div class="container">
         <h2 data-i18n="fin.exe">Execução real</h2>
         <div class="video-wrap">
+          <video controls preload="metadata" poster="../assets/cases/financas-api/poster2.png">
+            <source src="../assets/cases/financas-api/demo2.mp4" type="video/mp4">
+          </video>
+        </div>
+        <p class="video-cap" data-i18n="fin.exe2">Interação real com a API no ar (Swagger UI): <code>/health</code> responde 200 e <code>/contas</code> sem token é recusado com 401 — a regra fail-closed funcionando na interface.</p>
+        <div class="gallery gallery-2">
+          <figure>
+            <img src="../assets/cases/financas-api/s4.png" alt="Receitas, despesas e resultado do fechamento mensal" loading="lazy">
+            <figcaption data-i18n="fin.g3">Fechamento mensal verificado: receitas, despesas e resultado batem com o saldo das contas.</figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/cases/financas-api/s3.png" alt="Despesas por categoria" loading="lazy">
+            <figcaption data-i18n="fin.g4">Despesas por categoria no banco real — total conferido no relatório.</figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/cases/financas-api/s5.png" alt="Progresso da meta e saldos por conta" loading="lazy">
+            <figcaption data-i18n="fin.g5">Progresso da meta do mês e saldos por conta, consultados somente leitura.</figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/cases/financas-api/s1.png" alt="Swagger UI da API de finanças" loading="lazy">
+            <figcaption data-i18n="fin.g1">Swagger UI gerado pela aplicação em execução (OpenAPI 3.1).</figcaption>
+          </figure>
+        </div>
+        <h3 class="case-kicker vit-kicker" data-i18n="fin.cli">CLI contra o banco</h3>
+        <div class="video-wrap video-gap">
           <video controls preload="metadata" poster="../assets/cases/financas-api/poster.png">
             <source src="../assets/cases/financas-api/demo.mp4" type="video/mp4">
           </video>
         </div>
         <p class="video-cap" data-i18n="fin.execap">Saída real do painel CLI contra o PostgreSQL: re-execução sem duplicar, despesa inválida rejeitada, transferência sem saldo com rollback e fechamento mensal conferido conta a conta.</p>
-        <div class="gallery gallery-2">
-          <figure>
-            <img src="../assets/cases/financas-api/s1.png" alt="Swagger UI da API de finanças" loading="lazy">
-            <figcaption data-i18n="fin.g1">Swagger UI gerado pela aplicação em execução (OpenAPI 3.1).</figcaption>
-          </figure>
-          <figure>
-            <img src="../assets/cases/financas-api/s2.png" alt="Resposta do health check da API" loading="lazy">
-            <figcaption data-i18n="fin.g2">Health check público respondendo do processo vivo.</figcaption>
-          </figure>
-        </div>
       </div>
     </section>
 

@@ -61,6 +61,36 @@ Pages (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153) e um
 `CNAME` de `www.jaspem.com.br` para `jassonmatias77-sudo.github.io`. O HTTPS é
 automático (Let's Encrypt) após ativar "Enforce HTTPS" em Settings → Pages.
 
+## Vitrines (páginas de caso com execução real)
+
+As vitrines ficam em `cases/` (links no bloco "Vitrines com execução real" do
+`index.html`). Todo projeto novo adicionado ao portal **deve** seguir este formato:
+
+1. **Hero**: kicker (vitrine), título, resumo com número real, chips de stack,
+   CTA para o repositório.
+2. **Arquitetura**: diagrama SVG inline com rótulos bilíngues (`data-i18n`).
+3. **Execução real**: vídeo de execução de verdade — gravação da GUI quando o
+   projeto tem interface (Playwright + ffmpeg); para CLI/API, interação Swagger
+   ou UI mais vídeo de terminal quando aplicável. MP4 self-hosted em
+   `assets/cases/<slug>/` (CSP do portal: `default-src 'self'`; nada de
+   atributo `style=` inline — usar classes do `styles.css`).
+4. **Visuais reais**: capturas da aplicação no ar, gráficos gerados do
+   `evidencia.json` ou do banco real do projeto (nunca dados mockados) e cards
+   de API com requisição/resposta reais.
+5. **Evidência medida**: cards de métricas + trecho do `evidencia.json` real
+   em `<pre>`.
+6. **O que demonstra + limitação conhecida**: bullets honestos.
+7. **Bilíngue**: todo texto novo em `index.html`/páginas com `data-i18n` e
+   entrada no dicionário EN do `i18n.js`; título/meta por página via
+   `data-title-en`/`data-desc-en`.
+
+Regra de honestidade: só números e imagens de execução real re-executável.
+Projeto com execução apenas em terminal deve ser pareado com evidência de GUI
+(Swagger, painel, API) — código sozinho não é vitrine.
+
+Antes de publicar: `check_vitrines.js` (cobertura de chaves), Playwright em
+PT/EN com servidor local, depois `git push` e verificação das URLs no ar.
+
 ## Licença
 
 MIT — ver [LICENSE](LICENSE).

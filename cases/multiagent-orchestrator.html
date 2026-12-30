@@ -57,29 +57,29 @@
               <rect x="10" y="52" width="150" height="56" rx="10" fill="#111827" stroke="#334155"/>
               <text x="85" y="76" text-anchor="middle" font-size="13" fill="#e2e8f0" data-i18n="orch.n1">CLI / API</text>
               <text x="85" y="94" text-anchor="middle" font-size="10.5" fill="#94a3b8" data-i18n="orch.n1s">FastAPI opcional</text>
-              <line x1="160" y1="80" x2="186" y2="80" stroke="#64748b" marker-end="url(#arorc)"/>
+              <line class="runstep s1" x1="160" y1="80" x2="186" y2="80" stroke="#64748b" marker-end="url(#arorc)"/>
               <rect x="190" y="52" width="180" height="56" rx="10" fill="#111827" stroke="#22d3ee"/>
               <text x="280" y="76" text-anchor="middle" font-size="13" fill="#e2e8f0" data-i18n="orch.n2">Orquestrador</text>
               <text x="280" y="94" text-anchor="middle" font-size="10.5" fill="#94a3b8" data-i18n="orch.n2s">plano em DAG</text>
-              <line x1="370" y1="80" x2="396" y2="80" stroke="#64748b" marker-end="url(#arorc)"/>
+              <line class="runstep s2" x1="370" y1="80" x2="396" y2="80" stroke="#64748b" marker-end="url(#arorc)"/>
               <rect x="400" y="52" width="160" height="56" rx="10" fill="#111827" stroke="#334155"/>
               <text x="480" y="76" text-anchor="middle" font-size="13" fill="#e2e8f0" data-i18n="orch.n3">Agente pesquisa</text>
               <text x="480" y="94" text-anchor="middle" font-size="10.5" fill="#94a3b8" data-i18n="orch.n3s">corpus curado</text>
-              <line x1="560" y1="80" x2="586" y2="80" stroke="#64748b" marker-end="url(#arorc)"/>
+              <line class="runstep s3" x1="560" y1="80" x2="586" y2="80" stroke="#64748b" marker-end="url(#arorc)"/>
               <rect x="590" y="52" width="160" height="56" rx="10" fill="#111827" stroke="#334155"/>
               <text x="670" y="76" text-anchor="middle" font-size="13" fill="#e2e8f0" data-i18n="orch.n4">Agente escrita</text>
               <text x="670" y="94" text-anchor="middle" font-size="10.5" fill="#94a3b8" data-i18n="orch.n4s">template ou LLM</text>
-              <line x1="750" y1="80" x2="776" y2="80" stroke="#64748b" marker-end="url(#arorc)"/>
+              <line class="runstep s4" x1="750" y1="80" x2="776" y2="80" stroke="#64748b" marker-end="url(#arorc)"/>
               <rect x="780" y="52" width="180" height="56" rx="10" fill="#111827" stroke="#22d3ee"/>
               <text x="870" y="76" text-anchor="middle" font-size="13" fill="#e2e8f0" data-i18n="orch.n5">Agente revisão</text>
               <text x="870" y="94" text-anchor="middle" font-size="10.5" fill="#94a3b8" data-i18n="orch.n5s">checklist → score 0..1</text>
               <path d="M870 108 L870 160 L670 160 L670 116" fill="none" stroke="#64748b" marker-end="url(#arorc)"/>
               <text x="770" y="152" text-anchor="middle" font-size="10.5" fill="#94a3b8" data-i18n="orch.retry">score &lt; 0.7 + feedback</text>
-              <line x1="630" y1="108" x2="630" y2="186" stroke="#64748b" marker-end="url(#arorc)"/>
+              <line class="runstep s5" x1="630" y1="108" x2="630" y2="186" stroke="#64748b" marker-end="url(#arorc)"/>
               <rect x="590" y="190" width="170" height="52" rx="10" fill="#111827" stroke="#8b5cf6"/>
               <text x="675" y="212" text-anchor="middle" font-size="12.5" fill="#e2e8f0" data-i18n="orch.n6">Gate de aprovação</text>
               <text x="675" y="230" text-anchor="middle" font-size="10.5" fill="#94a3b8" data-i18n="orch.n6s">ações sensíveis</text>
-              <line x1="760" y1="216" x2="786" y2="216" stroke="#64748b" marker-end="url(#arorc)"/>
+              <line class="runstep s6" x1="760" y1="216" x2="786" y2="216" stroke="#64748b" marker-end="url(#arorc)"/>
               <rect x="790" y="190" width="190" height="52" rx="10" fill="#111827" stroke="#334155"/>
               <text x="885" y="212" text-anchor="middle" font-size="12.5" fill="#e2e8f0" data-i18n="orch.n7">approvals.jsonl</text>
               <text x="885" y="230" text-anchor="middle" font-size="10.5" fill="#94a3b8" data-i18n="orch.n7s">auditoria JSONL</text>
@@ -102,6 +102,47 @@
           </video>
         </div>
         <p class="video-cap" data-i18n="orch.execap">Demonstração medida offline (<code>python main.py --demo --topic rag</code>) seguida da suíte de testes — números reais, reproduzíveis a qualquer momento.</p>
+      </div>
+    </section>
+
+    <section class="section" id="trilha">
+      <div class="container">
+        <h2 data-i18n="orch.trace.h2">Trilha de auditoria</h2>
+        <p class="section-sub" data-i18n="orch.trace.sub">Cada execução grava eventos em JSONL — a mesma trilha que serve de auditoria vira evidência visual.</p>
+        <ol class="trace">
+          <li><span class="t">t+0.0 ms</span><br><span class="ev">task_start <code>research</code> · attempt 1</span></li>
+          <li><span class="t">t+1.0 ms</span><br><span class="ev">task_end <code>research</code> · ok</span></li>
+          <li><span class="t">t+1.0 ms</span><br><span class="ev">task_start <code>write</code> · attempt 1</span></li>
+          <li><span class="t">t+1.0 ms</span><br><span class="ev">task_end <code>write</code> · ok</span></li>
+          <li><span class="t">t+1.0 ms</span><br><span class="ev">task_start <code>review</code> · attempt 1</span></li>
+          <li><span class="t">t+1.0 ms</span><br><span class="ev">task_end <code>review</code> · ok · score 1.0</span></li>
+          <li><span class="t">gate</span><br><span class="ev">approval <code>write_file</code> outputs\artigo_212c79ae.md · decisão auto</span></li>
+          <li><span class="t">run_end</span><br><span class="ev">3/3 tarefas · 0 retries · wall 1 ms · erros 0</span></li>
+        </ol>
+        <p class="video-cap" data-i18n="orch.trace.note">Eventos do último run registrados em <code>data/run.jsonl</code> e <code>data/approvals.jsonl</code> — a varredura ciano no diagrama acima mostra essa ordem de execução.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="artigo">
+      <div class="container">
+        <h2 data-i18n="orch.art.h2">Artigo gerado</h2>
+        <p class="section-sub" data-i18n="orch.art.sub">Saída real do agente de escrita, salva somente após aprovação no gate — com as fontes citadas por afirmação.</p>
+        <div class="art-card">
+          <h3>rag</h3>
+          <p class="art-meta" data-i18n="orch.art.meta">outputs/artigo_212c79ae.md · gravado via gate de aprovação (write_file, decisão: auto)</p>
+          <h4 data-i18n="orch.art.intro">Introdução</h4>
+          <p>Este artigo sintetiza 5 fontes sobre rag.</p>
+          <h4 data-i18n="orch.art.dev">Desenvolvimento</h4>
+          <ol>
+            <li>RAG (Retrieval-Augmented Generation) combina recuperação de documentos com geração por LLM, reduzindo alucinações. <span class="cite">(Lewis et al., 2020 — Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks)</span></li>
+            <li>A qualidade de um pipeline RAG depende criticamente do chunking e da recuperação híbrida (semântica + lexical). <span class="cite">(Práticas de engenharia de busca semântica, 2024)</span></li>
+            <li>Groundedness mede se cada afirmação da resposta está ancorada no contexto recuperado; é a métrica central anti-alucinação. <span class="cite">(Literatura de avaliação de RAG (RAGAS e similares), 2023-2025)</span></li>
+            <li>Reranking com cross-encoder melhora a precisão da recuperação ao reordenar candidatos do banco vetorial. <span class="cite">(Bibliotecas de busca vetorial (Qdrant, Vespa), documentação técnica)</span></li>
+            <li>Bancos vetoriais como Qdrant e pgvector indexam embeddings para busca por similaridade de cosseno em larga escala. <span class="cite">(Documentação oficial de Qdrant e PostgreSQL/pgvector)</span></li>
+          </ol>
+          <h4 data-i18n="orch.art.conc">Conclusão</h4>
+          <p>As fontes acima são consistentes em apontar que a qualidade da solução depende de medição contínua, não de suposições.</p>
+        </div>
       </div>
     </section>
 

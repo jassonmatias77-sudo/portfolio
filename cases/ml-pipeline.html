@@ -92,11 +92,61 @@
           </video>
         </div>
         <p class="video-cap" data-i18n="ml.execap">Treinamento comparativo real (<code>python main.py train</code>) seguido da suíte de testes — registro v3 gravado com hash do artefato e dos dados.</p>
-        <div class="gallery gallery-1">
+        <div class="gallery gallery-2">
           <figure>
             <img src="../assets/cases/ml-pipeline/s1.png" alt="Gráfico comparativo dos quatro modelos" loading="lazy">
             <figcaption data-i18n="ml.g1">Comparação gerada a partir dos números reais de <code>evidencia.json</code> desta execução.</figcaption>
           </figure>
+          <figure>
+            <img src="../assets/cases/ml-pipeline/s2.png" alt="Swagger UI da API de inferência do ml-pipeline" loading="lazy">
+            <figcaption data-i18n="ml.g2">Swagger UI da API de inferência servindo o modelo v3 do registro.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="api">
+      <div class="container">
+        <h2 data-i18n="ml.api.h2">API na prática</h2>
+        <p class="section-sub" data-i18n="ml.api.sub">Chamada real à API de inferência em execução: a primeira amostra do conjunto de teste entra e o modelo registrado responde — acerto contra a classe verdadeira.</p>
+        <div class="api-call">
+          <div class="row">
+            <span class="verb">POST</span>
+            <span class="path">/predict</span>
+            <span class="ok200">HTTP 200</span>
+          </div>
+          <div class="lbl" data-i18n="ml.api.req">Requisição (amostra digits.data[0], 64 atributos)</div>
+          <pre>{"x": [0.0, 0.0, 0.0, 0.0, 2.0, 12.0, 14.0, 2.0, ... (64 valores)]}</pre>
+          <div class="lbl" data-i18n="ml.api.res">Resposta da API (modelo v3)</div>
+          <pre>{"predicao": 0, "modelo_versao": 3}</pre>
+          <p class="video-cap" data-i18n="ml.api.ok">Classe verdadeira da amostra: 0 — a predição confere, servida pelo artefato v3 cujo hash o registro verificou antes de carregar.</p>
+        </div>
+        <div class="gallery gallery-2 video-gap">
+          <figure>
+            <img src="../assets/cases/ml-pipeline/s3.png" alt="Endpoint /modelo executado no Swagger com resposta 200" loading="lazy">
+            <figcaption data-i18n="ml.g3">Endpoint <code>/modelo</code> executado no Swagger: métricas e hashes SHA-256 do artefato servido.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="registro">
+      <div class="container">
+        <h2 data-i18n="ml.reg.h2">Registro versionado</h2>
+        <p class="section-sub" data-i18n="ml.reg.sub">Cada treino grava uma versão com hash do artefato e dos dados — a API só serve o que confere.</p>
+        <div class="mod-grid">
+          <div class="mod-card">
+            <h3><span class="v">v1</span> · svm_rbf</h3>
+            <p>2026-12-14T02:49:40 · modelo 7d5de4cda1965397… · dados f6d9e39f37dc45d3…</p>
+          </div>
+          <div class="mod-card">
+            <h3><span class="v">v2</span> · svm_rbf</h3>
+            <p>2026-12-14T02:49:59 · modelo 7d5de4cda1965397… · dados f6d9e39f37dc45d3…</p>
+          </div>
+          <div class="mod-card cur">
+            <h3><span class="v">v3</span> · svm_rbf</h3>
+            <p>2026-12-30T11:54:27 · modelo 7d5de4cda1965397… · dados f6d9e39f37dc45d3…</p>
+          </div>
         </div>
       </div>
     </section>
