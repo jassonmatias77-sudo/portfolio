@@ -25,7 +25,6 @@
         <li><a href="#especialidades" data-i18n="nav.esp">Especialidades</a></li>
         <li><a href="#stack">Stack</a></li>
         <li><a href="#projetos" data-i18n="nav.proj">Projetos</a></li>
-        <li><a href="projetos/index.html" data-i18n="nav.semanais">Projetos semanais</a></li>
         <li><a href="#metodo" data-i18n="nav.metodo">Método</a></li>
         <li><a href="#contato" data-i18n="nav.contato">Contato</a></li>
       </ul>
@@ -214,171 +213,22 @@
             <p data-i18n="vit.c9d">FastAPI + pgvector HNSW com 49 testes verdes no Postgres real.</p>
             <span class="vgo" data-i18n="vit.go">Ver execução real →</span>
           </a>
-        </div>
-        <div class="grid grid-2">
-
-          <article class="card card-project">
-            <header>
-              <h3 data-i18n="proj.p1h">Auditoria Documental Autônoma</h3>
-              <span class="tag" data-i18n="proj.p1t">RAG + Agente</span>
-            </header>
-            <p data-i18n="proj.p1d">Agente que audita contratos contra políticas de compliance: extração de PDF (Textract/pdfplumber), indexação em Qdrant, revisão adversarial e guardrail anti-alucinação — todo achado cita o trecho exato do documento.</p>
-            <ul class="metrics">
-              <li data-i18n="proj.p1m1"><strong>8 cláusulas → 7 achados</strong> (3 críticos)</li>
-              <li data-i18n="proj.p1m2">citações verbatim <strong>7/7</strong></li>
-              <li data-i18n="proj.p1m3">FastAPI, multi-tenancy, webhook assinado HMAC</li>
-            </ul>
-            <div class="card-tags"><span>Python</span><span>FastAPI</span><span>Qdrant</span><span>AWS</span><span>Pydantic</span></div>
-            <a class="card-link" href="cases/autonomous-doc-audit.html" data-i18n="vit.go">Ver execução real →</a>
-            <a class="card-link" href="https://github.com/jassonmatias77-sudo/autonomous-doc-audit" rel="noopener" target="_blank">github.com/jassonmatias77-sudo/autonomous-doc-audit</a>
-          </article>
-
-          <article class="card card-project">
-            <header>
-              <h3 data-i18n="proj.p2h">Orquestrador Multiagente</h3>
-              <span class="tag" data-i18n="proj.p2t">Agentes</span>
-            </header>
-            <p data-i18n="proj.p2d">Orquestrador determinístico: planeja DAG pesquisa → escrita → revisão, reprovações disparam retry com feedback, e ações sensíveis passam por gate de aprovação humana com trilha de auditoria.</p>
-            <ul class="metrics">
-              <li data-i18n="proj.p2m1">demo medida: <strong>3/3 tarefas, score 1.0, 8 ms</strong></li>
-              <li data-i18n="proj.p2m2"><strong>22 testes</strong> · núcleo 100% stdlib</li>
-              <li data-i18n="proj.p2m3">Ollama opcional · FastAPI opcional</li>
-            </ul>
-            <div class="card-tags"><span>Python</span><span>DAG</span><span>Ollama</span><span>Approval Gate</span></div>
-            <a class="card-link" href="cases/multiagent-orchestrator.html" data-i18n="vit.go">Ver execução real →</a>
-            <a class="card-link" href="https://github.com/jassonmatias77-sudo/multiagent-orchestrator" rel="noopener" target="_blank">github.com/jassonmatias77-sudo/multiagent-orchestrator</a>
-          </article>
-
-          <article class="card card-project">
-            <header>
-              <h3 data-i18n="proj.p3h">Pipeline de Machine Learning</h3>
-              <span class="tag">MLOps</span>
-            </header>
-            <p data-i18n="proj.p3d">Ciclo completo: split estratificado determinístico, EDA, comparação de 4 modelos por validação cruzada, registro versionado com hash SHA-256, API de inferência que recusa artefato corrompido e monitor de drift.</p>
-            <ul class="metrics">
-              <li data-i18n="proj.p3m1">SVM selecionada: CV <strong>0.987</strong> / teste <strong>0.992</strong></li>
-              <li data-i18n="proj.p3m2">drift treino→teste: não detectado (max z 0.19)</li>
-              <li data-i18n="proj.p3m3"><strong>22 testes</strong> + smoke test da API</li>
-            </ul>
-            <div class="card-tags"><span>scikit-learn</span><span>pandas</span><span>FastAPI</span><span>joblib</span></div>
-            <a class="card-link" href="cases/ml-pipeline.html" data-i18n="vit.go">Ver execução real →</a>
-            <a class="card-link" href="https://github.com/jassonmatias77-sudo/ml-pipeline" rel="noopener" target="_blank">github.com/jassonmatias77-sudo/ml-pipeline</a>
-          </article>
-
-          <article class="card card-project">
-            <header>
-              <h3 data-i18n="proj.p4h">Toolkit de Avaliação de LLMs</h3>
-              <span class="tag">Evals</span>
-            </header>
-            <p data-i18n="proj.p4d">Três ferramentas determinísticas (stdlib): avaliador de groundedness de RAG, julgamento de trajetória de tool calls de agentes e parse de logs em indicadores de incidente.</p>
-            <ul class="metrics">
-              <li data-i18n="proj.p4m1">RAG: precisão <strong>1.0</strong> / recall <strong>1.0</strong> em conjunto rotulado</li>
-              <li data-i18n="proj.p4m2">agentes: acerto de ferramenta por passo medido</li>
-              <li data-i18n="proj.p4m3">logs: 1000 linhas parseadas, malformadas contadas</li>
-            </ul>
-            <div class="card-tags"><span>Python</span><span>stdlib</span><span>groundedness</span><span>hallucination</span></div>
-            <a class="card-link" href="cases/llm-evals-toolkit.html" data-i18n="vit.go">Ver execução real →</a>
-            <a class="card-link" href="https://github.com/jassonmatias77-sudo/llm-evals-toolkit" rel="noopener" target="_blank">github.com/jassonmatias77-sudo/llm-evals-toolkit</a>
-          </article>
-
-          <article class="card card-project">
-            <header>
-              <h3 data-i18n="proj.p5h">Plataforma de Atendimento com LangGraph</h3>
-              <span class="tag" data-i18n="proj.p5t">GenAI em produção</span>
-            </header>
-            <p data-i18n="proj.p5d">Atendimento com agente de estado explícito: busca vectorial no PostgreSQL (pgvector, índice HNSW), autenticação JWT com bcrypt, fila assíncrona e métricas Prometheus.</p>
-            <ul class="metrics">
-              <li data-i18n="proj.p5m1"><strong>49 testes</strong> automatizados</li>
-              <li data-i18n="proj.p5m2">busca vectorial no próprio banco (HNSW)</li>
-              <li data-i18n="proj.p5m3">telemetria por etapa</li>
-            </ul>
-            <div class="card-tags"><span>FastAPI</span><span>pgvector</span><span>LangGraph</span><span>Prometheus</span></div>
-            <a class="card-link" href="cases/atende-ia.html" data-i18n="vit.go">Ver execução real →</a>
-            <a class="card-link" href="https://github.com/jassonmatias77-sudo/atende-ia" rel="noopener" target="_blank">github.com/jassonmatias77-sudo/atende-ia</a>
-          </article>
-
-          <article class="card card-project">
-            <header>
-              <h3 data-i18n="proj.p6h">Pipeline de Atendimento com RAG</h3>
-              <span class="tag">RAG</span>
-            </header>
-            <p data-i18n="proj.p6d">Responde com base na documentação da empresa e escala para humano quando a confiança é insuficiente — embeddings de 768 dimensões, busca por cosseno, telemetria por etapa.</p>
-            <ul class="metrics">
-              <li data-i18n="proj.p6m1"><strong>30 testes</strong> automatizados</li>
-              <li data-i18n="proj.p6m2">escalonamento por confiança</li>
-              <li data-i18n="proj.p6m3">LLM local (Ollama) — custo zero</li>
-            </ul>
-            <div class="card-tags"><span>Python</span><span>FastAPI</span><span>Ollama</span><span>embeddings</span></div>
-            <a class="card-link" href="cases/portfolio-ai-atendimento.html" data-i18n="vit.go">Ver execução real →</a>
-            <a class="card-link" href="https://github.com/jassonmatias77-sudo/portfolio-ai-atendimento" rel="noopener" target="_blank">github.com/jassonmatias77-sudo/portfolio-ai-atendimento</a>
-          </article>
-
-          <article class="card card-project">
-            <header>
-              <h3 data-i18n="proj.p7h">API de Finanças Pessoais</h3>
-              <span class="tag">Backend</span>
-            </header>
-            <p data-i18n="proj.p7d">Sistema financeiro com motor de regras: transferências afetam duas contas, relatório mensal precisa fechar com os saldos, e a API rejeita o que viola as regras.</p>
-            <ul class="metrics">
-              <li data-i18n="proj.p7m1"><strong>69 testes</strong> (regras + API)</li>
-              <li data-i18n="proj.p7m2">JWT com expiração, bcrypt, segredo nunca vaza</li>
-              <li data-i18n="proj.p7m3">credenciais só por variáveis de ambiente</li>
-            </ul>
-            <div class="card-tags"><span>FastAPI</span><span>PostgreSQL</span><span>JWT</span><span>bcrypt</span></div>
-            <a class="card-link" href="cases/financas-api.html" data-i18n="vit.go">Ver execução real →</a>
-            <a class="card-link" href="https://github.com/jassonmatias77-sudo/financas-api" rel="noopener" target="_blank">github.com/jassonmatias77-sudo/financas-api</a>
-          </article>
-
-          <article class="card card-project">
-            <header>
-              <h3 data-i18n="proj.p8h">Pipeline de Dados Climáticos</h3>
-              <span class="tag" data-i18n="proj.p8t">Dados</span>
-            </header>
-            <p data-i18n="proj.p8d">ETL sobre 25 anos de dados abertos do Open-Meteo para 30 capitais: coleta com rate-limit e cache, limpeza com regras de faixa, dedupe por chave e rejeições rastreadas por motivo.</p>
-            <ul class="metrics">
-              <li data-i18n="proj.p8m1"><strong>284.910 registros</strong> processados</li>
-              <li data-i18n="proj.p8m2">indicadores por região e década medidos</li>
-              <li data-i18n="proj.p8m3"><strong>16 testes</strong></li>
-            </ul>
-            <div class="card-tags"><span>Python</span><span>pandas</span><span>ETL</span><span>Open-Meteo</span></div>
-            <a class="card-link" href="cases/pipeline-clima.html" data-i18n="vit.go">Ver execução real →</a>
-            <a class="card-link" href="https://github.com/jassonmatias77-sudo/pipeline-clima" rel="noopener" target="_blank">github.com/jassonmatias77-sudo/pipeline-clima</a>
-          </article>
-
-          <article class="card card-project">
-            <header>
-              <h3 data-i18n="proj.p9h">Plataforma de Automação Inteligente</h3>
-              <span class="tag" data-i18n="proj.p9t">Automação</span>
-            </header>
-            <p data-i18n="proj.p9d">Webhooks assinados HMAC-SHA256 com janela anti-replay e design fail-closed, motor de regras determinístico, persistência SQLite e auditoria JSONL. Enriquecimento opcional via Ollama.</p>
-            <ul class="metrics">
-              <li data-i18n="proj.p9m1">demo medida: 5 webhooks, 4 processados, <strong>1 rejeitado por segurança</strong></li>
-              <li data-i18n="proj.p9m2"><strong>20 testes</strong> (segurança, regras, banco, API)</li>
-              <li data-i18n="proj.p9m3">API FastAPI opcional · núcleo stdlib</li>
-            </ul>
-            <div class="card-tags"><span>Python</span><span>FastAPI</span><span>HMAC</span><span>SQLite</span><span>Webhooks</span></div>
-            <a class="card-link" href="cases/automation-hub.html" data-i18n="vit.go">Ver execução real →</a>
-            <a class="card-link" href="https://github.com/jassonmatias77-sudo/automation-hub" rel="noopener" target="_blank">github.com/jassonmatias77-sudo/automation-hub</a>
-          </article>
-
+          <a class="vitrine" href="cases/rag-groundedness-evaluator.html">
+            <h3 data-i18n="vit.c10h">Avaliador de RAG (groundedness)</h3>
+            <p data-i18n="vit.c10d">Mede alucinação contra o contexto recuperado, com precisão e recall do detector.</p>
+            <span class="vgo" data-i18n="vit.go">Ver execução real →</span>
+          </a>
+          <a class="vitrine" href="cases/agent-trajectory-evaluator.html">
+            <h3 data-i18n="vit.c11h">Avaliador de trajetórias de agentes</h3>
+            <p data-i18n="vit.c11d">Compara tool calls com a trajetória de referência: acerto, ordem e chamadas extras.</p>
+            <span class="vgo" data-i18n="vit.go">Ver execução real →</span>
+          </a>
         </div>
       </div>
     </section>
 
     <!-- MÉTODO -->
     
-    <!-- JASPEM_SEMANAIS_INICIO (gerado por jaspem_core.publicador_site) -->
-        <section class="section" id="semanais">
-          <div class="container">
-            <h2>Projetos semanais (JASPEM)</h2>
-            <p class="section-sub">Um projeto de IA construido, medido e testado a cada semana — publicado automaticamente neste portal, com codigo publico e metricas de execucao real.</p>
-            <div class="prose"><ul>
-          <li><a href="projetos/avaliador-de-rag-medir-alucinacao-groundedness-avaliacao-de-.html"><strong>Avaliador de RAG: medir alucinação (groundedness) — avaliação de RAG e detecção de alucina</strong></a> — 2026-12-28</li>
-          <li><a href="projetos/avaliacao-de-agentes-de-ia-com-uso-de-ferramentas-avaliacao-.html"><strong>Avaliação de agentes de IA com uso de ferramentas — Avaliação de Agentes de IA em Ambiente</strong></a> — 2026-12-21</li>
-            </ul></div>
-          </div>
-        </section>
-<!-- JASPEM_SEMANAIS_FIM -->
     <section class="section" id="metodo">
       <div class="container">
         <h2 data-i18n="met.h2">Método: meço antes de decidir</h2>

@@ -109,7 +109,7 @@ body {
 .section-sub { color: var(--muted); margin-bottom: 32px; max-width: 720px; }
 
 .prose { color: var(--muted); }
-.prose p { margin-bottom: 16px; }
+.prose p { margin-bottom: 16px; text-align: justify; }
 @media (min-width: 1024px) {
   .prose { column-count: 2; column-gap: 56px; }
 }
