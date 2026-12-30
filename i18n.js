@@ -303,7 +303,7 @@
     "agt.limit": "Known limitations: reference trajectories are curated by hand (3 tasks); order comparison is positional — branching-valid trajectories need a richer reference.",
 
     "mob.h2": "MOBILE projects",
-    "mob.sub": "AI projects for smartphone operating systems — Android and iOS — built, measured and tested by JASPEM's mobile agent.",
+    "mob.sub": "AI projects for smartphone operating systems — Android and iOS",
     "mob.c1h": "Android/iOS crash triage",
     "mob.c1d": "logcat + .ips: 7 events triaged, 6 crashes and 1 ANR, with precision/recall 1.0 against a labeled gold standard.",
 
