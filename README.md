@@ -49,6 +49,18 @@ real (nunca estimadas). Seções: Sobre, Especialidades, Stack, Projetos, Métod
 Contato (LinkedIn, GitHub, e-mail). Formação e contato confirmados com o
 proprietário em 2026-12-14.
 
+## Domínio próprio
+
+O portal passará a ser servido também em `https://jaspem.com.br` (domínio próprio
+apontado para o GitHub Pages). O endereço
+`https://jassonmatias77-sudo.github.io/portfolio/` continua no ar.
+
+O arquivo `CNAME` na raiz casa o domínio no GitHub Pages. Registros de DNS
+esperados: quatro registros `A` do apex (`jaspem.com.br`) para os IPs do GitHub
+Pages (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153) e um
+`CNAME` de `www.jaspem.com.br` para `jassonmatias77-sudo.github.io`. O HTTPS é
+automático (Let's Encrypt) após ativar "Enforce HTTPS" em Settings → Pages.
+
 ## Licença
 
 MIT — ver [LICENSE](LICENSE).
