@@ -284,8 +284,16 @@ pre.code {
   font-size: 0.82rem; line-height: 1.55;
 }
 
+.qa-card {
+  background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--cyan);
+  border-radius: var(--radius); padding: 22px 26px; max-width: 880px; margin-top: 26px;
+}
+.qa-q { color: var(--cyan); font-weight: 600; margin-bottom: 10px; }
+.qa-a { color: var(--text); line-height: 1.65; margin-bottom: 12px; }
+.qa-src { color: var(--muted); font-size: 0.8rem; }
+
 .vitrine-row {
-  display: grid; grid-template-columns: repeat(4, 1fr);
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 16px; margin-bottom: 44px;
 }
 .vitrine {

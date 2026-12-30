@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-title-en="ai.title" data-desc-en="ai.meta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Vitrine J.M. Pedrosa: plataforma de atendimento LangGraph + FastAPI + pgvector (HNSW) com 49 testes verdes no Postgres real.">
+  <title>Plataforma de atendimento LangGraph — J.M. Pedrosa</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 29 9.5v15L16 32 3 24.5v-15z' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3Ccircle cx='16' cy='17' r='4' fill='%2322d3ee'/%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="nav" id="topo">
+    <nav class="nav-inner" aria-label="Principal">
+      <a class="brand" href="../index.html">
+        <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M16 2 29 9.5v15L16 32 3 24.5v-15z" fill="none" stroke="#22d3ee" stroke-width="2"/><circle cx="16" cy="17" r="4" fill="#22d3ee"/></svg>
+        <span>J.M. Pedrosa</span>
+      </a>
+      <div class="nav-cta">
+        <a class="btn btn-ghost" href="../index.html#projetos" data-i18n="case.back">← Projetos</a>
+      </div>
+      <button class="btn btn-ghost lang-btn" id="langToggle" type="button" aria-label="Switch to English">EN</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="case-hero">
+      <div class="container">
+        <p class="case-kicker" data-i18n="ai.kick">Vitrine de execução real — LangGraph + Postgres</p>
+        <h1 data-i18n="ai.h1">Plataforma de atendimento LangGraph</h1>
+        <p class="case-sub" data-i18n="ai.sub">
+          API FastAPI com JWT, agente LangGraph com estado, <strong>pgvector com índice HNSW</strong>
+          e LLM local — schema criado e verificado pelo catálogo do Postgres,
+          <strong>49 testes verdes no banco real</strong>.
+        </p>
+        <div class="card-tags"><span>FastAPI</span><span>LangGraph</span><span>pgvector</span><span>PostgreSQL</span><span>Ollama</span></div>
+        <div class="case-actions">
+          <a class="btn btn-primary" href="https://github.com/jassonmatias77-sudo/atende-ia" rel="noopener" target="_blank" data-i18n="case.git">Ver código no GitHub</a>
+          <a class="btn btn-ghost" href="#execucao" data-i18n="ai.cta">Ver execução real</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="arquitetura">
+      <div class="container">
+        <h2 data-i18n="case.arq">Arquitetura</h2>
+        <p class="section-sub" data-i18n="ai.arqsub">O grafo LangGraph decide rota com estado explícito; abaixo do limiar de confiança (0,63), a conversa escala para humano.</p>
+        <div class="diagram-wrap">
+          <svg viewBox="0 0 1160 250" role="img" aria-label="Diagrama de arquitetura da plataforma de atendimento">
+            <defs>
+              <marker id="araai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0L10 5L0 10z" fill="#64748b"/>
+              </marker>
+            </defs>
+            <g>
+              <rect x="10" y="52" width="160" height="64" rx="10" fill="#111827" stroke="#334155"/>
+              <text x="90" y="80" text-anchor="middle" font-size="13" fill="#e2e8f0" data-i18n="ai.n1">API FastAPI</text>
+              <text x="90" y="99" text-anchor="middle" font-size="10.5" fill="#94a3b8" data-i18n="ai.n1s">JWT · Swagger /docs</text>
+              <line x1="170" y1="84" x2="196" y2="84" stroke="#64748b" marker-end="url(#araai)"/>
+              <rect x="200" y="52" width="180" height="64" rx="10" fill="#111827" stroke="#22d3ee"/>
+              <text x="290" y="80" text-anchor="middle" font-size="13" fill="#e2e8f0" data-i18n="ai.n2">Agente LangGraph</text>
+              <text x="290" y="99" text-anchor="middle" font-size="10.5" fill="#94a3b8" data-i18n="ai.n2s">estado explícito</text>
+              <line x1="380" y1="84" x2="406" y2="84" stroke="#64748b" marker-end="url(#araai)"/>
+              <rect x="410" y="52" width="190" height="64" rx="10" fill="#111827" stroke="#8b5cf6"/>
+              <text x="505" y="80" text-anchor="middle" font-size="13" fill="#e2e8f0" data-i18n="ai.n3">pgvector HNSW</text>
+              <text x="505" y="99" text-anchor="middle" font-size="10.5" fill="#94a3b8" data-i18n="ai.n3s">PostgreSQL · v0.8.7</text>
+              <line x1="600" y1="84" x2="626" y2="84" stroke="#64748b" marker-end="url(#araai)"/>
+              <rect x="630" y="52" width="170" height="64" rx="10" fill="#111827" stroke="#22d3ee"/>
+              <text x="715" y="80" text-anchor="middle" font-size="13" fill="#e2e8f0" data-i18n="ai.n4">LLM local</text>
+              <text x="715" y="99" text-anchor="middle" font-size="10.5" fill="#94a3b8" data-i18n="ai.n4s">Ollama · qwen2.5</text>
+              <line x1="800" y1="84" x2="826" y2="84" stroke="#64748b" marker-end="url(#araai)"/>
+              <rect x="830" y="52" width="160" height="64" rx="10" fill="#111827" stroke="#334155"/>
+              <text x="910" y="80" text-anchor="middle" font-size="13" fill="#e2e8f0" data-i18n="ai.n5">Resposta</text>
+              <text x="910" y="99" text-anchor="middle" font-size="10.5" fill="#94a3b8" data-i18n="ai.n5s">com confiança</text>
+              <path d="M715 116 L715 156" fill="none" stroke="#64748b" marker-end="url(#araai)"/>
+              <rect x="630" y="160" width="170" height="56" rx="10" fill="#111827" stroke="#8b5cf6"/>
+              <text x="715" y="184" text-anchor="middle" font-size="12.5" fill="#e2e8f0" data-i18n="ai.n6">Escala para humano</text>
+              <text x="715" y="202" text-anchor="middle" font-size="10.5" fill="#94a3b8" data-i18n="ai.n6s">limiar 0,63 medido</text>
+              <rect x="850" y="160" width="180" height="56" rx="10" fill="#111827" stroke="#334155"/>
+              <text x="940" y="184" text-anchor="middle" font-size="12.5" fill="#e2e8f0" data-i18n="ai.n7">Fila de trabalho</text>
+              <text x="940" y="202" text-anchor="middle" font-size="10.5" fill="#94a3b8" data-i18n="ai.n7s">memória na demo</text>
+              <path d="M800 188 L846 188" fill="none" stroke="#64748b" marker-end="url(#araai)"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="execucao">
+      <div class="container">
+        <h2 data-i18n="ai.exe">Execução real</h2>
+        <div class="video-wrap">
+          <video controls preload="metadata" poster="../assets/cases/atende-ia/poster.png">
+            <source src="../assets/cases/atende-ia/demo.mp4" type="video/mp4">
+          </video>
+        </div>
+        <p class="video-cap" data-i18n="ai.execap">Criação do schema no Postgres real (tabelas, índice HNSW e pgvector verificados pelo catálogo) seguida da suíte completa de testes.</p>
+        <div class="gallery gallery-2">
+          <figure>
+            <img src="../assets/cases/atende-ia/s1.png" alt="Swagger da API do atende-ia" loading="lazy">
+            <figcaption data-i18n="ai.g1">Swagger da API em execução local — endpoints documentados e testáveis.</figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/cases/atende-ia/s2.png" alt="Medição do limiar de confiança calibrado" loading="lazy">
+            <figcaption data-i18n="ai.g2">Limiar de confiança calibrado com medição real (captura de execução).</figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/cases/atende-ia/s3.png" alt="Execução da suíte de testes" loading="lazy">
+            <figcaption data-i18n="ai.g3">Execução da suíte de testes contra o Postgres real (captura de execução).</figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/cases/atende-ia/s4.png" alt="API em operação" loading="lazy">
+            <figcaption data-i18n="ai.g4">API em operação na demonstração anterior (captura de execução).</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="evidencia">
+      <div class="container">
+        <h2 data-i18n="case.evi">Evidência medida</h2>
+        <dl class="evi-grid">
+          <div class="evi"><dt>49</dt><dd data-i18n="ai.m1">testes verdes no Postgres real</dd></div>
+          <div class="evi"><dt>6</dt><dd data-i18n="ai.m2">operações do schema criadas</dd></div>
+          <div class="evi"><dt>HNSW</dt><dd data-i18n="ai.m3">índice vetorial criado e verificado</dd></div>
+          <div class="evi"><dt>0.8.7</dt><dd data-i18n="ai.m4">pgvector no servidor</dd></div>
+        </dl>
+        <pre class="code">Saída real de `python init_db.py` (Postgres 192.168.0.6 · banco atende_db):
+[OK] schema           6 operacao(oes)
+[OK] tabelas          atende_conversas, atende_documentos, atende_usuarios
+[OK] indice HNSW      atende_docs_hnsw_idx
+[OK] pgvector         v0.8.7
+RESULTADO: base pronta.
+
+python -m pytest tests -q  →  49 passed in 2.63s</pre>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="demonstra">
+      <div class="container">
+        <h2 data-i18n="case.demo">O que este projeto demonstra</h2>
+        <ul class="metrics">
+          <li data-i18n="ai.d1">LangGraph com estado explícito e escalonamento por limiar de confiança calibrado.</li>
+          <li data-i18n="ai.d2">Infra séria: pgvector + índice HNSW criado e verificado pelo catálogo do próprio Postgres.</li>
+          <li data-i18n="ai.d3">Testes de integração reais: 49 testes rodam contra o banco, não contra mocks.</li>
+        </ul>
+        <p class="video-cap" data-i18n="ai.limit">Limitações conhecidas: fila de trabalho em memória na demo (interface trocável); LLM local 7B com latência de segundos; limiar 0,63 calibrado no dataset da demo.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="year">2026</span> <span data-i18n="footer.text">J.M. Pedrosa · Fortaleza, Ceará · Conteúdo estático, sem rastreadores e sem cookies.</span></p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+  <script src="../i18n.js"></script>
+</body>
+</html>

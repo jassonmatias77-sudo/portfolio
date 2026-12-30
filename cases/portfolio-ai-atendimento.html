@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-title-en="ar.title" data-desc-en="ar.meta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Vitrine J.M. Pedrosa: pipeline de atendimento com RAG — LLM local medido com latência por etapa, resposta real e banco de avaliação próprio.">
+  <title>Pipeline de atendimento com RAG — J.M. Pedrosa</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 29 9.5v15L16 32 3 24.5v-15z' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3Ccircle cx='16' cy='17' r='4' fill='%2322d3ee'/%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="nav" id="topo">
+    <nav class="nav-inner" aria-label="Principal">
+      <a class="brand" href="../index.html">
+        <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M16 2 29 9.5v15L16 32 3 24.5v-15z" fill="none" stroke="#22d3ee" stroke-width="2"/><circle cx="16" cy="17" r="4" fill="#22d3ee"/></svg>
+        <span>J.M. Pedrosa</span>
+      </a>
+      <div class="nav-cta">
+        <a class="btn btn-ghost" href="../index.html#projetos" data-i18n="case.back">← Projetos</a>
+      </div>
+      <button class="btn btn-ghost lang-btn" id="langToggle" type="button" aria-label="Switch to English">EN</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="case-hero">
+      <div class="container">
+        <p class="case-kicker" data-i18n="ar.kick">Vitrine de execução real — RAG + LLM local</p>
+        <h1 data-i18n="ar.h1">Pipeline de atendimento com RAG</h1>
+        <p class="case-sub" data-i18n="ar.sub">
+          Atendimento com recuperação sobre base interna e <strong>LLM local</strong> (Ollama):
+          resposta real, latência medida por etapa e banco de avaliação com acerto 3/3 —
+          tudo reproduzível sem API paga.
+        </p>
+        <div class="card-tags"><span>Python</span><span>Ollama</span><span>pgvector</span><span>RAG</span><span>Eval</span></div>
+        <div class="case-actions">
+          <a class="btn btn-primary" href="https://github.com/jassonmatias77-sudo/portfolio-ai-atendimento" rel="noopener" target="_blank" data-i18n="case.git">Ver código no GitHub</a>
+          <a class="btn btn-ghost" href="#execucao" data-i18n="ar.cta">Ver execução real</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="arquitetura">
+      <div class="container">
+        <h2 data-i18n="case.arq">Arquitetura</h2>
+        <p class="section-sub" data-i18n="ar.arqsub">A mesma base alimenta a resposta e a avaliação: cada pergunta do banco tem gabarito, e a métrica sai da execução — não de estimativa.</p>
+        <div class="diagram-wrap">
+          <svg viewBox="0 0 1160 250" role="img" aria-label="Diagrama de arquitetura do pipeline de atendimento RAG">
+            <defs>
+              <marker id="araar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0L10 5L0 10z" fill="#64748b"/>
+              </marker>
+            </defs>
+            <g>
+              <rect x="10" y="52" width="150" height="64" rx="10" fill="#111827" stroke="#334155"/>
+              <text x="85" y="80" text-anchor="middle" font-size="13" fill="#e2e8f0" data-i18n="ar.n1">Pergunta</text>
+              <text x="85" y="99" text-anchor="middle" font-size="10.5" fill="#94a3b8" data-i18n="ar.n1s">CLI ou API</text>
+              <line x1="160" y1="84" x2="186" y2="84" stroke="#64748b" marker-end="url(#araar)"/>
+              <rect x="190" y="52" width="180" height="64" rx="10" fill="#111827" stroke="#22d3ee"/>
+              <text x="280" y="80" text-anchor="middle" font-size="13" fill="#e2e8f0" data-i18n="ar.n2">Recuperação</text>
+              <text x="280" y="99" text-anchor="middle" font-size="10.5" fill="#94a3b8" data-i18n="ar.n2s">nomic-embed · cosseno</text>
+              <line x1="370" y1="84" x2="396" y2="84" stroke="#64748b" marker-end="url(#araar)"/>
+              <rect x="400" y="52" width="170" height="64" rx="10" fill="#111827" stroke="#22d3ee"/>
+              <text x="485" y="80" text-anchor="middle" font-size="13" fill="#e2e8f0" data-i18n="ar.n3">LLM local</text>
+              <text x="485" y="99" text-anchor="middle" font-size="10.5" fill="#94a3b8" data-i18n="ar.n3s">qwen2.5-coder:7b</text>
+              <line x1="570" y1="84" x2="596" y2="84" stroke="#64748b" marker-end="url(#araar)"/>
+              <rect x="600" y="52" width="170" height="64" rx="10" fill="#111827" stroke="#8b5cf6"/>
+              <text x="685" y="80" text-anchor="middle" font-size="13" fill="#e2e8f0" data-i18n="ar.n4">Resposta + telemetria</text>
+              <text x="685" y="99" text-anchor="middle" font-size="10.5" fill="#94a3b8" data-i18n="ar.n4s">rag_s · llm_s por etapa</text>
+              <rect x="190" y="160" width="180" height="56" rx="10" fill="#111827" stroke="#334155"/>
+              <text x="280" y="184" text-anchor="middle" font-size="12.5" fill="#e2e8f0" data-i18n="ar.n5">Base de docs</text>
+              <text x="280" y="202" text-anchor="middle" font-size="10.5" fill="#94a3b8" data-i18n="ar.n5s">16 chunks indexados</text>
+              <path d="M280 160 L280 120" fill="none" stroke="#64748b" marker-end="url(#araar)"/>
+              <rect x="600" y="160" width="200" height="56" rx="10" fill="#111827" stroke="#8b5cf6"/>
+              <text x="700" y="184" text-anchor="middle" font-size="12.5" fill="#e2e8f0" data-i18n="ar.n6">Banco de avaliação</text>
+              <text x="700" y="202" text-anchor="middle" font-size="10.5" fill="#94a3b8" data-i18n="ar.n6s">gabarito + acerto medido</text>
+              <path d="M685 120 L685 156" fill="none" stroke="#64748b" marker-end="url(#araar)"/>
+              <rect x="850" y="52" width="170" height="64" rx="10" fill="#111827" stroke="#334155"/>
+              <text x="935" y="80" text-anchor="middle" font-size="13" fill="#e2e8f0" data-i18n="ar.n7">Métricas</text>
+              <text x="935" y="99" text-anchor="middle" font-size="10.5" fill="#94a3b8" data-i18n="ar.n7s">3/3 · latência por etapa</text>
+              <line x1="770" y1="84" x2="846" y2="84" stroke="#64748b" marker-end="url(#araar)"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="execucao">
+      <div class="container">
+        <h2 data-i18n="ar.exe">Execução real</h2>
+        <div class="video-wrap">
+          <video controls preload="metadata" poster="../assets/cases/portfolio-ai-atendimento/poster.png">
+            <source src="../assets/cases/portfolio-ai-atendimento/demo.mp4" type="video/mp4">
+          </video>
+        </div>
+        <p class="video-cap" data-i18n="ar.execap">Indexação dos 16 chunks, pergunta real com resposta do LLM local e o banco de avaliação completo (<code>--avaliar</code>).</p>
+        <div class="qa-card">
+          <p class="qa-q" data-i18n="ar.qa_q">O que é RAG?</p>
+          <p class="qa-a" data-i18n="ar.qa_a">RAG, ou Geração Aumentada por Recuperação, é um modelo de linguagem que consulta uma base de conhecimento antes de responder a uma pergunta. Diferentemente de modelos que dependem apenas dos dados de treino, o RAG pode acessar informações externas, o que o torna mais flexível e capaz de fornecer respostas mais precisas e atualizadas.</p>
+          <p class="qa-src" data-i18n="ar.qa_src">Resposta literal do LLM local na execução de 30/12/2026 · fontes: rag.md, latencia.md · score máx 0,76</p>
+        </div>
+        <div class="gallery gallery-1 video-gap">
+          <figure>
+            <img src="../assets/cases/portfolio-ai-atendimento/s1.png" alt="Latência por pergunta dividida entre RAG e LLM" loading="lazy">
+            <figcaption data-i18n="ar.g1">Latência por pergunta decomposta em busca RAG e LLM local, com acerto 3/3 do banco de avaliação.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="evidencia">
+      <div class="container">
+        <h2 data-i18n="case.evi">Evidência medida</h2>
+        <dl class="evi-grid">
+          <div class="evi"><dt>16</dt><dd data-i18n="ar.m1">chunks indexados da base interna</dd></div>
+          <div class="evi"><dt>3/3</dt><dd data-i18n="ar.m2">acertos no banco de avaliação</dd></div>
+          <div class="evi"><dt>8,2 s</dt><dd data-i18n="ar.m3">latência média por pergunta</dd></div>
+          <div class="evi"><dt>12,4 s</dt><dd data-i18n="ar.m4">pior caso medido na execução</dd></div>
+        </dl>
+        <pre class="code">Saída real de `python main.py --avaliar` (resumo):
+modelo: qwen2.5-coder:7b · documentos_indexados: 16
+total_perguntas: 3 · acertos: 3 · falhas: 0 · taxa_acerto: 1.0
+latencia_media_s: 8.239 · latencia_max_s: 12.376 · duracao_s: 24.72
+detalhe: "O que e RAG?" 6.51s | "Para que serve um embedding?" 12.38s | "O que e latencia?" 5.84s</pre>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="demonstra">
+      <div class="container">
+        <h2 data-i18n="case.demo">O que este projeto demonstra</h2>
+        <ul class="metrics">
+          <li data-i18n="ar.d1">RAG completo e mensurável sem API paga: embedding local, LLM local, avaliação com gabarito.</li>
+          <li data-i18n="ar.d2">Telemetria por etapa: separação entre custo de recuperação e de geração em cada pergunta.</li>
+          <li data-i18n="ar.d3">Avaliação reproduzível: o mesmo comando regenera o banco de métricas a partir dos docs.</li>
+        </ul>
+        <p class="video-cap" data-i18n="ar.limit">Limitações conhecidas: LLM 7B local tem latência de segundos por pergunta; o banco de avaliação tem 3 perguntas — é base para crescimento, não benchmark público.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="year">2026</span> <span data-i18n="footer.text">J.M. Pedrosa · Fortaleza, Ceará · Conteúdo estático, sem rastreadores e sem cookies.</span></p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+  <script src="../i18n.js"></script>
+</body>
+</html>
